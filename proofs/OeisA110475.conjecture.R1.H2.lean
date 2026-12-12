@@ -6,7 +6,6 @@ import Mathlib
 
 /-! Step OeisA110475.conjecture.R1.H2. -/
 
-namespace P8A110475
 
 open OeisA110475
 
@@ -30,8 +29,7 @@ lemma small (n : ℕ) (hn : n ≤ 11) (h : a n = 1) :
     | (rw [a_one] at h; omega)
     | (rw [a_prime (by norm_num)] at h; omega)
 
-theorem backward : ∀ m : ℕ, 0 < m → (∃ x y : ℕ, a x = 1 ∧ a y = 1 ∧ m = x + y) →
-    m ∉ exceptionalSet := by
+theorem OMA.solution : OMA.R_OeisA110475_conjecture_R1.H2 := by
   rintro m _ ⟨x, y, hx, hy, rfl⟩ hmem
   simp only [exceptionalSet, Finset.mem_insert, Finset.mem_singleton] at hmem
   have hx' : x ≤ 11 := by omega
@@ -39,7 +37,3 @@ theorem backward : ∀ m : ℕ, 0 < m → (∃ x y : ℕ, a x = 1 ∧ a y = 1 �
   rcases small x hx' hx with h1 | h1 | h1 | h1 | h1 <;>
     rcases small y hy' hy with h2 | h2 | h2 | h2 | h2 <;> omega
 
-end P8A110475
-
-theorem OMA.solution : OMA.R_OeisA110475_conjecture_R1.H2 :=
-  P8A110475.backward
